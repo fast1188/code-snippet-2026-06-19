@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代码片段速查 · Code Snippets 2026-06-19</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", monospace;
+  background: #0d1117;
+  color: #c9d1d9;
+  line-height: 1.6;
+  padding: 20px;
+}
+header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 1px solid #30363d;
+}
+h1 { color: #58a6ff; font-size: 2.2em; margin-bottom: 10px; }
+.subtitle { color: #8b949e; font-size: 0.95em; }
+.search {
+  max-width: 600px;
+  margin: 20px auto 0;
+  position: relative;
+}
+.search input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #c9d1d9;
+  font-size: 15px;
+  outline: none;
+}
+.search input:focus { border-color: #58a6ff; }
+.search::before {
+  content: "🔍";
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+.tabs {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tab {
+  padding: 8px 16px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #c9d1d9;
+  transition: all 0.2s;
+}
+.tab:hover { background: #21262d; }
+.tab.active { background: #58a6ff; color: #fff; border-color: #58a6ff; }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { border-color: #58a6ff; transform: translateY(-2px); }
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #21262d;
+  border-bottom: 1px solid #30363d;
+}
+.card-title { font-size: 14px; color: #f0f6fc; font-weight: 600; }
+.copy-btn {
+  background: #238636;
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+.copy-btn:hover { background: #2ea043; }
+.copy-btn.copied { background: #58a6ff; }
+pre {
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+.kw { color: #ff7b72; }
+.str { color: #a5d6ff; }
+.num { color: #79c0ff; }
+.com { color: #8b949e; font-style: italic; }
+.fn { color: #d2a8ff; }
+.var { color: #ffa657; }
+.op { color: #ff7b72; }
+footer {
+  max-width: 1200px;
+  margin: 40px auto 20px;
+  text-align: center;
+  color: #8b949e;
+  font-size: 13px;
+  padding-top: 20px;
+  border-top: 1px solid #30363d;
+}
+footer a { color: #58a6ff; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 代码片段速查</h1>
+  <p class="subtitle">常用 Python / Bash / JS / Git 速查 · 离线可用 · 单文件无依赖</p>
+  <div class="search"><input type="text" id="searchInput" placeholder="搜索关键词(如 http、loop、grep)..."></div>
+</header>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-cat="all">全部</div>
+  <div class="tab" data-cat="py">Python</div>
+  <div class="tab" data-cat="bash">Bash</div>
+  <div class="tab" data-cat="js">JavaScript</div>
+  <div class="tab" data-cat="git">Git</div>
+  <div class="tab" data-cat="sql">SQL</div>
+</div>
+
+<div class="container" id="container"></div>
+
+<footer>
+  <p>📅 2026-06-19 · 单 HTML 文件 · 离线可用</p>
+  <p>📦 <a href="https://github.com/fast1188/code-snippet-2026-06-19" target="_blank">GitHub</a> · <a href="https://gitee.com/wudijia2026/code-snippet-2026-06-19" target="_blank">Gitee</a></p>
+</footer>
+
+<script>
+const SNIPPETS = [
+  {cat:"py", title:"读 JSON 文件", code:`import json\n\nwith <span class="fn">open</span>(<span class="str">"data.json"</span>, <span class="str">"r"</span>, <span class="kw">encoding</span>=<span class="str">"utf-8"</span>) <span class="kw">as</span> f:\n    data = json.<span class="fn">load</span>(f)\n<span class="fn">print</span>(data[<span class="str">"name"</span>])`},
+  {cat:"py", title:"写 JSON 文件", code:`import json\n\ndata = {<span class="str">"name"</span>: <span class="str">"test"</span>, <span class="str">"value"</span>: <span class="num">42</span>}\n<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"out.json"</span>, <span class="str">"w"</span>) <span class="kw">as</span> f:\n    json.<span class="fn">dump</span>(data, f, <span class="kw">ensure_ascii</span>=<span class="num">False</span>, <span class="kw">indent</span>=<span class="num">2</span>)`},
+  {cat:"py", title:"HTTP GET 请求", code:`import urllib.request\n\nreq = urllib.request.<span class="fn">Request</span>(<span class="str">"https://api.example.com/data"</span>)\n<span class="kw">with</span> urllib.request.<span class="fn">urlopen</span>(req, <span class="kw">timeout</span>=<span class="num">10</span>) <span class="kw">as</span> resp:\n    body = resp.<span class="fn">read</span>().<span class="fn">decode</span>(<span class="str">"utf-8"</span>)\n<span class="fn">print</span>(body)`},
+  {cat:"py", title:"遍历目录下文件", code:`import pathlib\n\n<span class="kw">for</span> p <span class="kw">in</span> pathlib.<span class="fn">Path</span>(<span class="str">"."</span>).<span class="fn">rglob</span>(<span class="str">"*.py"</span>):\n    <span class="fn">print</span>(p, <span class="str">"->"</span>, p.stat().st_size, <span class="str">"bytes"</span>)`},
+  {cat:"py", title:"命令行参数", code:`import argparse\n\np = argparse.<span class="fn">ArgumentParser</span>()\np.<span class="fn">add_argument</span>(<span class="str">"--name"</span>, <span class="kw">required</span>=<span class="num">True</span>)\np.<span class="fn">add_argument</span>(<span class="str">"--count"</span>, <span class="kw">type</span>=<span class="kw">int</span>, <span class="kw">default</span>=<span class="num">1</span>)\nargs = p.<span class="fn">parse_args</span>()\n<span class="fn">print</span>(<span class="str">f"hi {args.name} x{args.count}"</span>)`},
+  {cat:"py", title:"异常捕获 + 重试", code:`import time\n\n<span class="kw">def</span> <span class="fn">retry</span>(fn, tries=<span class="num">3</span>, delay=<span class="num">1</span>):\n    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(tries):\n        <span class="kw">try</span>:\n            <span class="kw">return</span> <span class="fn">fn</span>()\n        <span class="kw">except</span> Exception <span class="kw">as</span> e:\n            <span class="kw">if</span> i == tries - <span class="num">1</span>: <span class="kw">raise</span>\n            time.<span class="fn">sleep</span>(delay)\n<span class="fn">retry</span>(<span class="kw">lambda</span>: <span class="fn">print</span>(<span class="str">"ok"</span>))`},
+  {cat:"py", title:"字典合并", code:`a = {<span class="str">"x"</span>: <span class="num">1</span>}\nb = {<span class="str">"y"</span>: <span class="num">2</span>}\n<span class="com"># Python 3.9+</span>\nmerged = a | b\n<span class="com"># 旧版</span>\nmerged2 = {**a, **b}`},
+  {cat:"py", title:"列表去重保序", code:`items = [<span class="num">3</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">1</span>]\n<span class="com"># 保序去重</span>\nseen = <span class="fn">set</span>()\nuniq = [x <span class="kw">for</span> x <span class="kw">in</span> items <span class="kw">if</span> <span class="kw">not</span> (x <span class="kw">in</span> seen <span class="kw">or</span> seen.<span class="fn">add</span>(x))]\n<span class="fn">print</span>(uniq)  <span class="com"># [3, 1, 2]</span>`},
+  {cat:"py", title:"文件批量改名", code:`import pathlib, shutil\n\nsrc = pathlib.<span class="fn">Path</span>(<span class="str">"./imgs"</span>)\n<span class="kw">for</span> i, p <span class="kw">in</span> <span class="fn">enumerate</span>(src.<span class="fn">glob</span>(<span class="str">"*.jpg"</span>), <span class="num">1</span>):\n    p.<span class="fn">rename</span>(src / <span class="str">f"img_{i:03d}.jpg"</span>)`},
+  {cat:"py", title:"异步 HTTP (aiohttp)", code:`import aiohttp, asyncio\n\n<span class="kw">async def</span> <span class="fn">fetch</span>(url):\n    <span class="kw">async with</span> aiohttp.<span class="fn">ClientSession</span>() <span class="kw">as</span> s:\n        <span class="kw">async with</span> s.<span class="fn">get</span>(url) <span class="kw">as</span> r:\n            <span class="kw">return</span> <span class="kw">await</span> r.<span class="fn">text</span>()\n\n<span class="kw">async def</span> <span class="fn">main</span>():\n    html = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"https://example.com"</span>)\n    <span class="fn">print</span>(<span class="fn">len</span>(html))\n\nasyncio.<span class="fn">run</span>(<span class="fn">main</span>())`},
+
+  {cat:"bash", title:"查找大文件 (>100M)", code:`<span class="com"># 找当前目录下大于 100M 的文件</span>\n<span class="fn">find</span> . -<span class="kw">type</span> f -<span class="kw">size</span> +100M -<span class="kw">exec</span> <span class="fn">ls</span> -lh {} \\;`},
+  {cat:"bash", title:"批量重命名", code:`<span class="com"># 把所有 .jpeg 改 .jpg</span>\n<span class="kw">for</span> f <span class="kw">in</span> *.jpeg; <span class="kw">do</span>\n  <span class="fn">mv</span> <span class="str">"$f"</span> <span class="str">"${f%.jpeg}.jpg"</span>\n<span class="kw">done</span>`},
+  {cat:"bash", title:"查看端口占用", code:`<span class="com"># Linux/macOS</span>\n<span class="fn">lsof</span> -i :8080\n<span class="com"># 或</span>\n<span class="fn">ss</span> -tlnp | <span class="fn">grep</span> 8080\n<span class="com"># Windows</span>\n<span class="fn">netstat</span> -ano | <span class="fn">findstr</span> :8080`},
+  {cat:"bash", title:"实时日志监控", code:`<span class="com"># 跟踪 log 文件,只显示错误行</span>\n<span class="fn">tail</span> -f app.log | <span class="fn">grep</span> --line-buffered -E <span class="str">"ERROR|FATAL"</span>`},
+  {cat:"bash", title:"scp 传文件", code:`<span class="com"># 本地 → 远程</span>\n<span class="fn">scp</span> -P 22 ./local.txt user@host:/remote/path/\n<span class="com"># 远程 → 本地</span>\n<span class="fn">scp</span> user@host:/remote/file.txt ./`},
+  {cat:"bash", title:"并行执行任务", code:`<span class="com"># xargs 并行 (4 进程)</span>\n<span class="fn">ls</span> *.jpg | <span class="fn">xargs</span> -P 4 -I {} <span class="fn">convert</span> {} -resize 50% {}.small.jpg\n<span class="com"># GNU parallel</span>\n<span class="fn">parallel</span> -j 4 <span class="str">"convert {} -resize 50% {.}.small.jpg"</span> ::: *.jpg`},
+  {cat:"bash", title:"磁盘使用排序", code:`<span class="com"># 找出占用空间最大的 10 个目录</span>\n<span class="fn">du</span> -h --max-depth=<span class="num">2</span> . | <span class="fn">sort</span> -rh | <span class="fn">head</span> -<span class="num">10</span>`},
+  {cat:"bash", title:"JSON 解析(jq)", code:`<span class="com"># 取所有 name 字段</span>\n<span class="fn">cat</span> data.json | <span class="fn">jq</span> -r <span class="str">'.items[].name'</span>\n<span class="com"># 取嵌套字段</span>\n<span class="fn">cat</span> data.json | <span class="fn">jq</span> <span class="str">'.user.profile.email // "N/A"'</span>`},
+
+  {cat:"js", title:"防抖函数", code:`<span class="kw">function</span> <span class="fn">debounce</span>(fn, ms) {\n  <span class="kw">let</span> t;\n  <span class="kw">return</span> (...args) => {\n    <span class="fn">clearTimeout</span>(t);\n    t = <span class="fn">setTimeout</span>(() => <span class="fn">fn</span>(...args), ms);\n  };\n}\n<span class="com">// 用法</span>\n<span class="kw">const</span> onInput = <span class="fn">debounce</span>(() => <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'search...'</span>), <span class="num">300</span>);`},
+  {cat:"js", title:"节流函数", code:`<span class="kw">function</span> <span class="fn">throttle</span>(fn, ms) {\n  <span class="kw">let</span> last = <span class="num">0</span>;\n  <span class="kw">return</span> (...args) => {\n    <span class="kw">const</span> now = <span class="fn">Date</span>.<span class="fn">now</span>();\n    <span class="kw">if</span> (now - last >= ms) {\n      last = now;\n      <span class="fn">fn</span>(...args);\n    }\n  };\n}`},
+  {cat:"js", title:"复制到剪贴板", code:`<span class="kw">async function</span> <span class="fn">copyText</span>(text) {\n  <span class="kw">try</span> {\n    <span class="kw">await</span> navigator.clipboard.<span class="fn">writeText</span>(text);\n    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'copied'</span>);\n  } <span class="kw">catch</span> (e) {\n    <span class="com">// 降级</span>\n    <span class="kw">const</span> ta = <span class="fn">document</span>.<span class="fn">createElement</span>(<span class="str">'textarea'</span>);\n    ta.value = text;\n    <span class="fn">document</span>.<span class="fn">body</span>.<span class="fn">appendChild</span>(ta);\n    ta.<span class="fn">select</span>();\n    <span class="fn">document</span>.<span class="fn">execCommand</span>(<span class="str">'copy'</span>);\n    ta.<span class="fn">remove</span>();\n  }\n}`},
+  {cat:"js", title:"fetch + 超时", code:`<span class="kw">async function</span> <span class="fn">fetchWithTimeout</span>(url, ms = <span class="num">5000</span>) {\n  <span class="kw">const</span> ctl = <span class="kw">new</span> <span class="fn">AbortController</span>();\n  <span class="kw">const</span> timer = <span class="fn">setTimeout</span>(() => ctl.<span class="fn">abort</span>(), ms);\n  <span class="kw">try</span> {\n    <span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(url, { signal: ctl.signal });\n    <span class="kw">return</span> <span class="kw">await</span> r.<span class="fn">json</span>();\n  } <span class="kw">finally</span> {\n    <span class="fn">clearTimeout</span>(timer);\n  }\n}`},
+  {cat:"js", title:"深拷贝", code:`<span class="kw">const</span> <span class="fn">deepClone</span> = (obj) =>\n  <span class="fn">structuredClone</span> ? <span class="fn">structuredClone</span>(obj) :\n  <span class="fn">JSON</span>.<span class="fn">parse</span>(<span class="fn">JSON</span>.<span class="fn">stringify</span>(obj));\n\n<span class="com">// 用法</span>\n<span class="kw">const</span> a = { x: <span class="num">1</span>, y: { z: <span class="num">2</span> } };\n<span class="kw">const</span> b = <span class="fn">deepClone</span>(a);`},
+  {cat:"js", title:"URL 参数解析", code:`<span class="com">// 取单个参数</span>\n<span class="kw">const</span> getParam = (k) =>\n  <span class="kw">new</span> <span class="fn">URLSearchParams</span>(location.search).<span class="fn">get</span>(k);\n\n<span class="com">// 全量</span>\n<span class="kw">const</span> params = <span class="fn">Object</span>.<span class="fn">fromEntries</span>(\n  <span class="kw">new</span> <span class="fn">URLSearchParams</span>(location.search)\n);`},
+
+  {cat:"git", title:"撤销最后一次 commit", code:`<span class="com"># 保留改动,撤销 commit</span>\n<span class="fn">git</span> reset --soft HEAD~1\n<span class="com"># 完全丢弃(慎用)</span>\n<span class="fn">git</span> reset --hard HEAD~1`},
+  {cat:"git", title:"修改最后一次 commit", code:`<span class="com"># 改 commit 信息</span>\n<span class="fn">git</span> commit --amend -m <span class="str">"new message"</span>\n<span class="com"># 补充文件到上次 commit</span>\n<span class="fn">git</span> add forgotten.txt\n<span class="fn">git</span> commit --amend --no-edit`},
+  {cat:"git", title:"查看某文件历史", code:`<span class="com"># 全部历史(含 diff)</span>\n<span class="fn">git</span> log -p -- path/to/file\n<span class="com"># 谁改过这行</span>\n<span class="fn">git</span> blame path/to/file\n<span class="com"># 找被删除的文件</span>\n<span class="fn">git</span> log --diff-filter=D --summary | <span class="fn">grep</span> delete`},
+  {cat:"git", title:"stash 暂存", code:`<span class="com"># 暂存当前修改</span>\n<span class="fn">git</span> stash\n<span class="com"># 暂存(含未追踪文件)</span>\n<span class="fn">git</span> stash -u\n<span class="com"># 恢复</span>\n<span class="fn">git</span> stash pop\n<span class="com"># 看列表</span>\n<span class="fn">git</span> stash list`},
+  {cat:"git", title:"子模块", code:`<span class="com"># 添加</span>\n<span class="fn">git</span> submodule add https://github.com/x/y.git lib/y\n<span class="com"># 克隆带子模块</span>\n<span class="fn">git</span> clone --recurse-submodules https://github.com/x/y.git\n<span class="com"># 更新</span>\n<span class="fn">git</span> submodule update --init --recursive`},
+  {cat:"git", title:"标签", code:`<span class="com"># 打 tag</span>\n<span class="fn">git</span> tag v1.0.0\n<span class="fn">git</span> tag -a v1.0.0 -m <span class="str">"release"</span>\n<span class="com"># 推送</span>\n<span class="fn">git</span> push origin v1.0.0\n<span class="fn">git</span> push origin --tags`},
+
+  {cat:"sql", title:"取每组前 N", code:`<span class="com">-- MySQL 8.0+ / PostgreSQL / SQLite 3.25+</span>\n<span class="kw">SELECT</span> * <span class="kw">FROM</span> (\n  <span class="kw">SELECT</span> *,\n         <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> dept <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rn\n  <span class="kw">FROM</span> employees\n) t\n<span class="kw">WHERE</span> rn <= <span class="num">3</span>;`},
+  {cat:"sql", title:"去重保留首条", code:`<span class="com">-- 用窗口函数</span>\n<span class="kw">DELETE FROM</span> t <span class="kw">WHERE</span> id <span class="kw">IN</span> (\n  <span class="kw">SELECT</span> id <span class="kw">FROM</span> (\n    <span class="kw">SELECT</span> id, <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> email <span class="kw">ORDER BY</span> id) <span class="kw">AS</span> rn\n    <span class="kw">FROM</span> users\n  ) <span class="kw">WHERE</span> rn > <span class="num">1</span>\n);`},
+  {cat:"sql", title:"分页(深翻)", code:`<span class="com">-- 传统 LIMIT 越深越慢</span>\n<span class="kw">SELECT</span> * <span class="kw">FROM</span> articles <span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="num">100000</span>, <span class="num">20</span>;\n\n<span class="com">-- Keyset 分页(快)</span>\n<span class="kw">SELECT</span> * <span class="kw">FROM</span> articles\n<span class="kw">WHERE</span> id > <span class="num">100000</span>\n<span class="kw">ORDER BY</span> id <span class="kw">LIMIT</span> <span class="num">20</span>;`}
+];
+
+<span class="kw">let</span> currentCat = <span class="str">'all'</span>;
+<span class="kw">let</span> keyword = <span class="str">''</span>;
+
+<span class="kw">function</span> <span class="fn">render</span>() {
+  <span class="kw">const</span> cont = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">'container'</span>);
+  <span class="kw">const</span> filtered = SNIPPETS.<span class="fn">filter</span>(s => {
+    <span class="kw">if</span> (currentCat !== <span class="str">'all'</span> && s.cat !== currentCat) <span class="kw">return</span> <span class="num">false</span>;
+    <span class="kw">if</span> (keyword && !(s.title + s.code).<span class="fn">toLowerCase</span>().<span class="fn">includes</span>(keyword.<span class="fn">toLowerCase</span>())) <span class="kw">return</span> <span class="num">false</span>;
+    <span class="kw">return</span> <span class="num">true</span>;
+  });
+  cont.<span class="fn">innerHTML</span> = filtered.<span class="fn">map</span>(s => `
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">${s.title} <span style="color:#8b949e;font-weight:400;font-size:12px;">[${s.cat}]</span></span>
+        <button class="copy-btn" data-code="${<span class="fn">encodeURIComponent</span>(s.code)}">复制</button>
+      </div>
+      <pre>${s.code}</pre>
+    </div>
+  `).<span class="fn">join</span>(<span class="str">''</span>);
+
+  cont.<span class="fn">querySelectorAll</span>(<span class="str">'.copy-btn'</span>).<span class="fn">forEach</span>(btn => {
+    btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+      <span class="kw">const</span> code = <span class="fn">decodeURIComponent</span>(btn.dataset.code);
+      navigator.clipboard.<span class="fn">writeText</span>(code).<span class="fn">then</span>(() => {
+        btn.<span class="fn">classList</span>.<span class="fn">add</span>(<span class="str">'copied'</span>);
+        btn.<span class="fn">textContent</span> = <span class="str">'✓ 已复制'</span>;
+        <span class="fn">setTimeout</span>(() => {
+          btn.<span class="fn">classList</span>.<span class="fn">remove</span>(<span class="str">'copied'</span>);
+          btn.<span class="fn">textContent</span> = <span class="str">'复制'</span>;
+        }, <span class="num">1500</span>);
+      });
+    });
+  });
+}
+
+<span class="fn">document</span>.<span class="fn">querySelectorAll</span>(<span class="str">'.tab'</span>).<span class="fn">forEach</span>(t => {
+  t.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+    <span class="fn">document</span>.<span class="fn">querySelectorAll</span>(<span class="str">'.tab'</span>).<span class="fn">forEach</span>(x => x.<span class="fn">classList</span>.<span class="fn">remove</span>(<span class="str">'active'</span>));
+    t.<span class="fn">classList</span>.<span class="fn">add</span>(<span class="str">'active'</span>);
+    currentCat = t.dataset.cat;
+    <span class="fn">render</span>();
+  });
+});
+
+<span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">'searchInput'</span>).<span class="fn">addEventListener</span>(<span class="str">'input'</span>, e => {
+  keyword = e.target.value;
+  <span class="fn">render</span>();
+});
+
+<span class="fn">render</span>();
+</script>
+</body>
+</html>
